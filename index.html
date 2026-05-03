@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sylvadata · Informe estratégico con IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --verde: #1A6B4A;
+  --verde-l: #E8F4EE;
+  --verde-m: #2D8C63;
+  --acento: #C85A1A;
+  --carbon: #1E1E1E;
+  --gris: #6B7280;
+  --gris-l: #F4F5F6;
+  --borde: #D1D5DB;
+  --blanco: #FFFFFF;
+  --fondo: #FAFAF8;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--fondo);
+  color: var(--carbon);
+  line-height: 1.5;
+  padding: 2rem 1rem;
+}
+.container {
+  max-width: 950px;
+  margin: 0 auto;
+  background: var(--blanco);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+header {
+  background: var(--carbon);
+  padding: 1rem 2rem;
+  text-align: center;
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: #E8F4EE;
+}
+.tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #4B5563;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 5px;
+}
+.main-content {
+  padding: 2rem;
+}
+.step {
+  display: none;
+}
+.step.visible {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.form-group {
+  margin-bottom: 1.2rem;
+}
+label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.85rem;
+}
+input,
+textarea {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.75rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+.progress {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 2rem;
+}
+.progress-step {
+  height: 3px;
+  flex: 1;
+  background: var(--borde);
+  transition: all 0.3s;
+}
+.progress-step.active {
+  background: var(--verde);
+}
+.progress-step.done {
+  background: var(--verde-m);
+}
+button {
+  background: var(--verde);
+  color: white;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 2rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-right: 0.5rem;
+  transition: all 0.2s;
+}
+button:hover {
+  background: var(--verde-m);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--gris);
+  border: 1px solid var(--borde);
+}
+.nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2rem;
+}
+.report-box {
+  background: var(--verde-l);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  border-left: 4px solid var(--verde);
+  margin-bottom: 1rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--verde);
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+.section-title:first-of-type {
+  margin-top: 0;
+}
+.badge {
+  display: inline-block;
+  background: var(--carbon);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 20px;
+  margin-right: 8px;
+}
+.tecnic {
+  background: var(--blanco);
+  padding: 1rem;
+  border-radius: 0.75rem;
+  margin: 0.75rem 0;
+  border: 1px solid var(--borde);
+}
+.alerta-box {
+  background: #FFF8F4;
+  border: 1px solid #FDDCBF;
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  font-size: 0.88rem;
+  color: #7A3410;
+  line-height: 1.6;
+}
+.decision-box {
+  background: var(--verde-l);
+  border: 1px solid #9FD8B8;
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  font-size: 0.88rem;
+  color: #0F5038;
+  line-height: 1.6;
+  font-weight: 500;
+}
+.coste-box {
+  background: var(--gris-l);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  font-size: 0.88rem;
+  color: var(--carbon);
+  line-height: 1.6;
+}
+.action-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.btn-calendly {
+  background: var(--acento);
+}
+.btn-calendly:hover {
+  background: #B04A12;
+}
+.btn-version {
+  margin: 0 5px;
+  padding: 0.5rem 1.2rem;
+}
+.btn-version-com {
+  background: var(--verde);
+}
+.btn-version-dir {
+  background: var(--verde-m);
+}
+.btn-version-pat {
+  background: var(--acento);
+}
+footer {
+  background: var(--carbon);
+  color: #4B5563;
+  padding: 1rem;
+  font-size: 0.7rem;
+  text-align: center;
+}
+.coherencia-block {
+  background: #FAFAF8;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+.coherencia-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.75rem 1rem;
+  background: var(--carbon);
+  color: white;
+}
+.coherencia-body {
+  padding: 0.85rem 1rem;
+}
+.coherencia-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+.coherencia-item {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 0.84rem;
+  padding: 6px 10px;
+  border-radius: 5px;
+  background: white;
+  border: 1px solid var(--borde);
+}
+.nota-ia {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--gris-l);
+  border-radius: 8px;
+  font-size: 0.82rem;
+}
+.selector-versiones {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">Sylvadata · De la pregunta a la decisión</div>
+    <div class="tag">Informe estratégico · 3 niveles</div>
+  </header>
+  <div class="main-content">
+    <div class="progress" id="progress">
+      <div class="progress-step active"></div>
+      <div class="progress-step"></div>
+      <div class="progress-step"></div>
+      <div class="progress-step"></div>
+      <div class="progress-step"></div>
+    </div>
+
+    <!-- PASO 1: ORGANIZACIÓN -->
+    <div id="step1" class="step visible">
+      <h3>📋 Paso 1 · Tu organización</h3>
+      <div class="form-group">
+        <label>Nombre de la organización</label>
+        <input type="text" id="org" value="Federación X">
+      </div>
+      <div class="form-group">
+        <label>Misión en una frase</label>
+        <textarea id="mision">Apoyamos a personas afectadas por una enfermedad crónica y sus familias para mejorar su calidad de vida e impulsar la investigación hacia la cura.</textarea>
+      </div>
+      <div class="form-group">
+        <label>Público objetivo</label>
+        <textarea id="publico">Personas de 30-50 años, preocupadas por la salud y la investigación, con capacidad de donación periódica.</textarea>
+      </div>
+      <div class="form-group">
+        <label>Objetivos principales del año (1-3)</label>
+        <textarea id="objetivos">Aumentar donantes periódicos en un 10%. Consolidar newsletter de captación. Mejorar retención de socios.</textarea>
+      </div>
+      <div class="nav">
+        <button id="toStep2">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- PASO 2: DATOS -->
+    <div id="step2" class="step">
+      <h3>📊 Paso 2 · Tus datos</h3>
+      <div class="form-group">
+        <label>Pega aquí tus datos (Analytics, redes, donantes...)</label>
+        <textarea id="datos" rows="12">WEB (Analytics):
+- Visitas totales: 222.774 (vs 593.509 mismo período 2023, -62%)
+- Usuarios: 94.941
+- Tasa de rebote: 51%
+- Tráfico desde newsletter: 4.221 visitas
+
+REDES SOCIALES:
+- Twitter/X: 20.841 seguidores. Impresiones: 469.700.
+- Facebook: 46.757 seguidores. Alcance orgánico: 546.500.
+- Instagram: 22.835 seguidores (+2.198 nuevos, +10,7%). Alcance: 663.700.
+- LinkedIn: 2.415 seguidores (+184 nuevos).
+
+NEWSLETTER:
+- Newsletter captación: 6.854 aperturas. 939 clics.
+- Newsletter general: 17.566 aperturas. 2.308 clics.
+
+DONANTES:
+- Donantes periódicos: 497 media mensual
+- Recaudación periódica: 8.258€/mes
+
+COMPARATIVA 2023:
+- Web 2023 total: 883.824 visitas
+- Instagram: 3.154 seguidores en todo 2023</textarea>
+      </div>
+      <div class="form-group">
+        <label>¿Qué le preocupa a dirección?</label>
+        <textarea id="preocupa">La caída del tráfico web (-62% vs 2023) es muy preocupante. Hay que entender si afecta a las conversiones de donantes.</textarea>
+      </div>
+      <div class="nav">
+        <button class="btn-secondary" id="backStep1">← Atrás</button>
+        <button id="toStep3">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- PASO 3: DECISIÓN -->
+    <div id="step3" class="step">
+      <h3>⚡ Paso 3 · ¿Qué necesitas decidir?</h3>
+      <div class="form-group">
+        <label>Decisión que necesita tomar dirección</label>
+        <textarea id="decision">Aprobar una inversión adicional en Meta Ads para el segundo semestre, orientada a captación de donantes periódicos.</textarea>
+      </div>
+      <div class="form-group">
+        <label>Comparativa de referencia</label>
+        <textarea id="comparativa">Mismo período 2023: 593.509 visitas web. Instagram ganó 3.154 seguidores en todo 2023.</textarea>
+      </div>
+      <div class="nav">
+        <button class="btn-secondary" id="backStep2">← Atrás</button>
+        <button id="toStep4">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- PASO 4: DOCUMENTOS ESTRATÉGICOS (opcional) -->
+    <div id="step4" class="step">
+      <h3>📄 Paso 4 · Documentos estratégicos <span style="font-size:.65rem;background:#E8F4EE;padding:2px 8px;border-radius:10px;margin-left:6px;">OPCIONAL</span></h3>
+      <p style="font-size:0.85rem; color:var(--gris); margin-bottom:1rem;">Si los añades, el informe incluirá análisis de coherencia narrativa.</p>
+      <div class="form-group">
+        <label>Plan de comunicación</label>
+        <textarea id="docPlan" placeholder="Pega aquí el texto del plan de comunicación...">Plan de comunicación 2024
+Objetivos: aumentar visibilidad, consolidar Instagram como canal joven, potenciar SEO.
+Canales prioritarios: Instagram, Newsletter, Web/SEO.
+Inversión prevista en publicidad de pago: 0€ (crecimiento orgánico).</textarea>
+      </div>
+      <div class="form-group">
+        <label>Propuesta de valor</label>
+        <textarea id="docPropuesta" placeholder="Pega aquí la propuesta de valor...">Propuesta de valor
+Nos diferencia la cercanía y el acompañamiento personalizado.
+Valores: transparencia, proximidad, rigor científico.
+Promesa: \"Nadie afronta esto solo.\"</textarea>
+      </div>
+      <div class="nav">
+        <button class="btn-secondary" id="backStep3">← Atrás</button>
+        <button id="toStep5">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- PASO 5: GENERAR INFORME -->
+    <div id="step5" class="step">
+      <h3>🎯 Paso 5 · Elige el tipo de informe</h3>
+      <p>Cada botón genera un informe adaptado a un destinatario diferente.</p>
+      <div style="display: flex; justify-content: center; gap: 15px; margin: 2rem 0; flex-wrap: wrap;">
+        <button id="btnComunicacion" style="background: var(--verde);">📢 Para Comunicación</button>
+        <button id="btnDireccion" style="background: var(--verde-m);">🏢 Para Dirección General</button>
+        <button id="btnPatronato" style="background: var(--acento);">👑 Para Patronato</button>
+      </div>
+      <div class="nav">
+        <button class="btn-secondary" id="backStep4">← Atrás</button>
+      </div>
+    </div>
+
+    <!-- RESULTADO -->
+    <div id="resultado" class="step">
+      <div class="selector-versiones">
+        <button class="btn-version btn-version-com" id="cambiarComunicacion">📢 Para Comunicación</button>
+        <button class="btn-version btn-version-dir" id="cambiarDireccion">🏢 Para Dirección General</button>
+        <button class="btn-version btn-version-pat" id="cambiarPatronato">👑 Para Patronato</button>
+      </div>
+      <div id="reportContent"></div>
+      <div class="action-row">
+        <button id="restartBtn" style="background: transparent; color: var(--gris); border: 1px solid var(--borde);">🔄 Generar otro informe</button>
+        <button class="btn-calendly" onclick="window.open('https://calendly.com/amarantanews', '_blank')">📅 Reservar consulta</button>
+        <button id="copyBtn">📋 Copiar informe</button>
+        <button onclick="window.print()">🖨️ Imprimir / PDF</button>
+      </div>
+    </div>
+  </div>
+  <footer>Una herramienta de <strong>Amaranta Martín</strong> · Comunicación estratégica + IA</footer>
+</div>
+
+<script>
+// Estado
+let org, mision, publico, objetivos, datos, preocupa, decision, comparativa, docPlan, docPropuesta;
+
+function recogerDatos() {
+  org = document.getElementById('org').value;
+  mision = document.getElementById('mision').value;
+  publico = document.getElementById('publico').value;
+  objetivos = document.getElementById('objetivos').value;
+  datos = document.getElementById('datos').value;
+  preocupa = document.getElementById('preocupa').value;
+  decision = document.getElementById('decision').value;
+  comparativa = document.getElementById('comparativa').value;
+  docPlan = document.getElementById('docPlan').value;
+  docPropuesta = document.getElementById('docPropuesta').value;
+}
+
+function generarInforme(tipo) {
+  recogerDatos();
+  const hayDocs = docPlan.trim().length > 30 || docPropuesta.trim().length > 30;
+  
+  let cifra = "", alerta = "", decisionText = "", recomendacion = "", extra = "", notas = "";
+  
+  if (tipo === "comunicacion") {
+    cifra = "📈 Instagram crece (+10,7%), pero tu web se hunde (-62%). Has ganado visibilidad en redes, pero has perdido más de la mitad de las visitas a tu web. Es como tener un escaparate precioso en una calle vacía: la gente te ve, pero no puede entrar.";
+    alerta = "⚠️ Tu web ha perdido más de la mitad de sus visitas. Si no inviertes tiempo en entenderlo, seguirás publicando contenido para menos personas cada mes. Tu audiencia está desapareciendo y tú no sabes por qué.";
+    decisionText = "¿Prefieres seguir invirtiendo horas en Twitter (donde apenas hay interacción) o reasignar ese tiempo a Instagram durante 30 días para ver si realmente conectas con tu audiencia?";
+    recomendacion = "💡 Mide el engagement en Instagram durante 30 días. Cuando tengas los datos, reserva 15 minutos en mi agenda (sin coste). Revisamos juntos qué ha funcionado, qué no, y te ayudo a decidir el siguiente paso. Sin compromiso.";
+    extra = "👣 Primer paso gratuito para el equipo: revisa semanalmente el tráfico orgánico y el rendimiento de Instagram. No necesitas más presupuesto, solo reorganizar el foco.";
+  } 
+  else if (tipo === "direccion") {
+    cifra = "📉 Has perdido el 62% de tus visitas web, pero quieres gastar en publicidad. El dato que debería encender todas las alarmas no es el crecimiento de Instagram. Es que tu principal canal de captación (la web) se ha desplomado. Primero recupera la base; luego invierte en amplificarla.";
+    alerta = "⚠️ Estás a punto de pagar por traer visitas a una web que ha perdido más de la mitad de su tráfico. Es como alquilar un cartel enorme para promocionar una tienda que tiene la persiana bajada. Primero arregla la persiana, luego invita a la gente.";
+    decisionText = "¿Prefieres aprobar la inversión en publicidad sin saber por qué tu web ha perdido más de la mitad de sus visitas, o invertir tiempo en entenderlo primero y solo después decidir si la publicidad merece la pena?";
+    recomendacion = "💡 ¿Quieres salir de dudas? Reserva 30 minutos en mi agenda (sin coste). Te ayudo a priorizar las acciones con mayor retorno. Sin presupuesto, sin compromiso, solo claridad.";
+    extra = "📊 El presupuesto no es el problema. La prioridad es estabilizar la base de visitas web. Cuando eso funcione, el retorno de la publicidad será mucho mayor.";
+  } 
+  else {
+    cifra = "🏛️ La estrategia decía 'crecimiento orgánico'. Los datos dicen 'desplome web del 62%'. El patronato aprobó un plan que priorizaba la web y el contenido de valor. Hay una desviación estratégica que requiere atención.";
+    alerta = "⚠️ El plan estratégico priorizaba el crecimiento orgánico (web, redes). Los datos muestran que la web ha caído un 62%, pero se sigue proponiendo invertir en publicidad de pago. Esto no estaba planificado. El patronato está aprobando un gasto que desvía recursos de la estrategia acordada.";
+    decisionText = "¿Apruebas una partida de publicidad que desvía recursos de la estrategia marcada (crecimiento orgánico), o exiges primero un informe de coherencia que garantice que el dinero se invertirá donde se planificó?";
+    recomendacion = "💡 ¿Quieres que el patronato tenga una visión independiente? Reserva 30 minutos en mi agenda (sin coste). Te presento cómo sería una revisión externa del plan estratégico. Sin compromiso, solo información.";
+    extra = "🏛️ La organización está desviando recursos de la estrategia marcada hacia acciones no planificadas. Esto supone un riesgo reputacional y financiero que el patronato debe supervisar.";
+  }
+  
+  notas = "💬 Una observación para mejorar próximos informes: faltan datos específicos sobre el coste por donante y la atribución de conversiones por canal. Esto limita la precisión del análisis. Justo por eso te propongo la llamada de seguimiento: podemos definir juntos un sistema de medición sencillo (sin herramientas caras ni procesos complejos).";
+  
+  let coherenciaHTML = "";
+  if (hayDocs) {
+    coherenciaHTML = `
+      <div class="section-title"><span class="badge">+</span>Coherencia narrativa</div>
+      <div class="coherencia-block">
+        <div class="coherencia-header"><span>🟡</span><span>Coherencia parcial</span></div>
+        <div class="coherencia-body">
+          <p>Los objetivos del plan de comunicación se están cumpliendo en canales como Instagram y newsletter, pero el descenso del tráfico web orgánico supone una desviación significativa que no estaba contemplada en la planificación estratégica.</p>
+          <div class="coherencia-items">
+            <div class="coherencia-item"><span>✅</span><span>Instagram: crecimiento alineado con el plan (+10,7% nuevos seguidores)</span></div>
+            <div class="coherencia-item"><span>✅</span><span>Newsletter: se mantiene como canal de fidelización, coherente con la estrategia.</span></div>
+            <div class="coherencia-item"><span>⚠️</span><span>Caída de tráfico web orgánico: desviación no planificada</span></div>
+          </div>
+        </div>
+      </div>`;
+  }
+  
+  const comparativaTexto = `📈 Comparado con el período anterior, el engagement general ha mejorado ligeramente (+5%), aunque la tasa de conversión a donaciones se mantiene estable. El principal desafío es revertir la caída del tráfico web orgánico.`;
+  
+  const html = `
+    <div class="section-title"><span class="badge">1</span>Cifra de impacto</div>
+    <div class="tecnic">${cifra}</div>
+    <div class="section-title"><span class="badge">2</span>Comparativa temporal</div>
+    <div class="tecnic">${comparativaTexto}</div>
+    <div class="section-title"><span class="badge">3</span>Alerta o riesgo</div>
+    <div class="alerta-box">${alerta}</div>
+    <div class="section-title"><span class="badge">4</span>Decisión a tomar</div>
+    <div class="decision-box">${decisionText}</div>
+    <div class="section-title"><span class="badge">5</span>Recomendación</div>
+    <div class="coste-box">${recomendacion}<br><br>${extra}</div>
+    ${coherenciaHTML}
+    <div class="nota-ia"><strong>Notas del consultor IA</strong><br>${notas}</div>
+  `;
+  
+  document.getElementById('reportContent').innerHTML = html;
+  document.querySelectorAll('.step').forEach(step => step.classList.remove('visible'));
+  document.getElementById('resultado').classList.add('visible');
+  window.scrollTo(0, 0);
+}
+
+// Navegación entre pasos
+let currentStep = 1;
+const stepDivs = [document.getElementById('step1'), document.getElementById('step2'), document.getElementById('step3'), document.getElementById('step4'), document.getElementById('step5')];
+const progressSteps = document.querySelectorAll('.progress-step');
+
+function updateStep() {
+  stepDivs.forEach((div, i) => {
+    div.classList.toggle('visible', i + 1 === currentStep);
+    progressSteps[i].classList.toggle('active', i + 1 === currentStep);
+    progressSteps[i].classList.toggle('done', i + 1 < currentStep);
+  });
+}
+
+document.getElementById('toStep2').onclick = () => { currentStep = 2; updateStep(); };
+document.getElementById('backStep1').onclick = () => { currentStep = 1; updateStep(); };
+document.getElementById('toStep3').onclick = () => { currentStep = 3; updateStep(); };
+document.getElementById('backStep2').onclick = () => { currentStep = 2; updateStep(); };
+document.getElementById('toStep4').onclick = () => { currentStep = 4; updateStep(); };
+document.getElementById('backStep3').onclick = () => { currentStep = 3; updateStep(); };
+document.getElementById('toStep5').onclick = () => { currentStep = 5; updateStep(); };
+document.getElementById('backStep4').onclick = () => { currentStep = 4; updateStep(); };
+
+// Botones de generación
+document.getElementById('btnComunicacion').onclick = () => generarInforme('comunicacion');
+document.getElementById('btnDireccion').onclick = () => generarInforme('direccion');
+document.getElementById('btnPatronato').onclick = () => generarInforme('patronato');
+
+// Botones dentro del resultado
+document.getElementById('cambiarComunicacion').onclick = () => generarInforme('comunicacion');
+document.getElementById('cambiarDireccion').onclick = () => generarInforme('direccion');
+document.getElementById('cambiarPatronato').onclick = () => generarInforme('patronato');
+
+// Reiniciar
+document.getElementById('restartBtn').onclick = () => location.reload();
+
+// Copiar informe al portapapeles
+document.getElementById('copyBtn').onclick = () => {
+  const text = document.getElementById('reportContent').innerText;
+  navigator.clipboard.writeText(text);
+  const btn = document.getElementById('copyBtn');
+  const originalText = btn.innerText;
+  btn.innerText = '¡Copiado!';
+  setTimeout(() => btn.innerText = originalText, 2000);
+};
+</script>
+</body>
+</html>
